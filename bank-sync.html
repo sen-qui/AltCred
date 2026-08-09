@@ -63,17 +63,11 @@
             <div class="input-grid">
               <div class="field" style="grid-column: span 2;">
                 <label for="statement-file" class="field-label">Select Bank Statement (PDF)</label>
-                <input
-  id="statement-file"
-  class="statement-file"
-  type="file"
-  accept=".pdf"
-  required
->
+                <input id="statement-file" type="file" accept=".pdf" required style="padding: 10px; border: 1px dashed var(--border-color, #e2e8f0); border-radius: 6px; width: 100%; background: #fff;">
               </div>
             </div>
 
-            <div class="sync-action">
+            <div class="sync-action" style="margin-top: 16px;">
               <button type="submit" class="btn btn-primary" id="aa-connect-btn">
                 <i data-lucide="upload" class="button-icon"></i> Upload &amp; Analyze Statement
               </button>
@@ -82,7 +76,7 @@
           </form>
         </div>
 
-        <div class="card" id="aa-tx-card" style="display: none;">
+        <div class="card" id="aa-result-card" style="display: none;">
           <div class="card-title">RECALCULATED SCORE</div>
           <div class="health-hero">
             <div class="health-score-group">
@@ -92,28 +86,23 @@
             <span class="badge badge-positive" id="aa-score-band">—</span>
           </div>
 
-          <div class="loan-section">
-  <div class="card-title">TAILORED LOAN ELIGIBILITY SCORES</div>
-
-  <div class="loan-score-grid">
-
-    <div class="loan-score-card">
-      <div class="loan-score-label">Auto Loan</div>
-      <div id="sub-score-auto" class="loan-score-value">—</div>
-    </div>
-
-    <div class="loan-score-card">
-      <div class="loan-score-label">Education Loan</div>
-      <div id="sub-score-edu" class="loan-score-value">—</div>
-    </div>
-
-    <div class="loan-score-card">
-      <div class="loan-score-label">Personal Loan</div>
-      <div id="sub-score-personal" class="loan-score-value">—</div>
-    </div>
-
-  </div>
-</div>
+          <div style="margin-top: 24px; margin-bottom: 24px;">
+            <div class="card-title" style="font-size: 13px; margin-bottom: 12px; color: var(--text-muted);">TAILORED LOAN ELIGIBILITY SCORES</div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+              <div style="padding: 14px; background: rgba(0,0,0,0.02); border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0);">
+                <div style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Auto Loan</div>
+                <div id="sub-score-auto" style="font-size: 20px; font-weight: 700; margin-top: 4px;">—</div>
+              </div>
+              <div style="padding: 14px; background: rgba(0,0,0,0.02); border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0);">
+                <div style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Education Loan</div>
+                <div id="sub-score-edu" style="font-size: 20px; font-weight: 700; margin-top: 4px;">—</div>
+              </div>
+              <div style="padding: 14px; background: rgba(0,0,0,0.02); border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0);">
+                <div style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Personal Loan</div>
+                <div id="sub-score-personal" style="font-size: 20px; font-weight: 700; margin-top: 4px;">—</div>
+              </div>
+            </div>
+          </div>
 
           <div id="aa-breakdown"></div>
         </div>
