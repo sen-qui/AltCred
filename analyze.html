@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Engine Telemetry - Credit for the Invisible</title>
+  <title>Analyze - AltCred</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,28 +13,77 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- SIDEBAR (Unchanged structure, updated aesthetics) -->
+    
+    <!-- DESKTOP SIDEBAR -->
     <aside class="sidebar">
       <div>
         <div class="brand">
-          <div class="brand-title">Credit</div>
-          <div class="brand-subtitle">For the Invisible</div>
+          <div class="brand-title">AltCred</div>
+          <div class="brand-subtitle">Credit for the Invisible</div>
         </div>
+
         <nav>
           <ul class="nav-list">
-            <li class="nav-item"><a href="home.html" class="nav-btn"><i data-lucide="layout-dashboard"></i>Home</a></li>
             <li class="nav-item">
-  <a href="analyze.html" class="nav-btn active">
-    <i data-lucide="chart-no-axes-combined"></i>
-    <span>Analyze</span>
-  </a>
-</li>
-            <li class="nav-item"><a href="bank-sync.html" class="nav-btn"><i data-lucide="terminal"></i>Bank Sync</a></li>
-            <li class="nav-item"><a href="progress.html" class="nav-btn"><i data-lucide="git-commit"></i>Progress</a></li>
+              <a href="home.html" class="nav-btn">
+                <i data-lucide="layout-dashboard"></i>
+                Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="analyze.html" class="nav-btn active">
+                <i data-lucide="bar-chart-2"></i>
+                Analyze
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="bank-sync.html" class="nav-btn">
+                <i data-lucide="landmark"></i>
+                Bank Sync
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="progress.html" class="nav-btn">
+                <i data-lucide="trending-up"></i>
+                Progress
+              </a>
+            </li>
           </ul>
         </nav>
       </div>
+
+
     </aside>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-nav">
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item">
+          <a href="home.html" class="nav-btn">
+            <i data-lucide="layout-dashboard"></i>
+            Home
+          </a>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="analyze.html" class="nav-btn active">
+            <i data-lucide="bar-chart-2"></i>
+            Analyze
+          </a>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="bank-sync.html" class="nav-btn">
+            <i data-lucide="landmark"></i>
+            Bank Sync
+          </a>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="progress.html" class="nav-btn">
+            <i data-lucide="trending-up"></i>
+            Progress
+          </a>
+        </li>
+      </ul>
+    </nav>
 
     <main class="main-wrapper">
       <section id="page-analyze" class="page-view active">
