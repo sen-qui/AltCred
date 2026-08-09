@@ -2553,3 +2553,164 @@ input:focus-visible {
 .chart-container canvas {
   background: transparent !important;
 }
+/* =========================================================
+   AI SUGGESTED ACTIONS — CLEAN ACTION LIST
+   ========================================================= */
+
+.action-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+/* ---------- ACTION ROW ---------- */
+
+.action-step-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 48px;
+
+  padding: 10px 12px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #fcfcff
+    );
+
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+
+/* ---------- NUMBER ---------- */
+
+.action-step-marker {
+  width: 28px;
+  height: 28px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  color: var(--primary);
+
+  background: rgba(79, 70, 229, 0.07);
+
+  border: 1px solid rgba(79, 70, 229, 0.10);
+
+  font-family: var(--font-mono);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.2px;
+
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+
+/* ---------- ACTION TEXT ---------- */
+
+.action-step-text {
+  flex: 1;
+
+  color: var(--text-main);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.45;
+
+  transition: color 180ms ease;
+}
+
+
+/* ---------- IMPACT BADGE ---------- */
+
+.action-impact {
+  flex-shrink: 0;
+
+  margin-left: auto !important;
+
+  padding: 4px 8px;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+
+/* ---------- HOVER ---------- */
+
+.action-step-item:hover {
+  transform: translateX(3px);
+
+  background: #ffffff;
+
+  border-color:
+    rgba(79, 70, 229, 0.15);
+
+  box-shadow:
+    0 5px 14px rgba(16, 24, 40, 0.045);
+}
+
+.action-step-item:hover .action-step-marker {
+  color: #ffffff;
+
+  background: var(--primary);
+
+  border-color: var(--primary);
+
+  transform: scale(1.04);
+}
+
+.action-step-item:hover .action-step-text {
+  color: var(--text-main);
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 600px) {
+
+  .action-step-item {
+    gap: 9px;
+    padding: 9px 10px;
+  }
+
+  .action-step-marker {
+    width: 25px;
+    height: 25px;
+  }
+
+  .action-step-text {
+    font-size: 11px;
+  }
+
+  .action-impact {
+    padding: 3px 6px;
+    font-size: 8px;
+  }
+}

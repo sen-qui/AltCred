@@ -137,29 +137,31 @@ function renderAiInsights(data) {
   if (!actionsEl) return;
   actionsEl.innerHTML = "";
 
-  (data.actions || []).forEach((action) => {
-    const label = document.createElement("label");
-    label.className = "action-step-item";
+  (data.actions || []).forEach((action, index) => {
+  const item = document.createElement("div");
+  item.className = "action-step-item";
 
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
+  const marker = document.createElement("span");
+  marker.className = "action-step-marker";
+  marker.textContent = String(index + 1).padStart(2, "0");
 
-    const text = document.createElement("span");
-    text.className = "action-step-text";
-    text.textContent = action.text || action;
+  const text = document.createElement("span");
+  text.className = "action-step-text";
+  text.textContent = action.text || action;
 
-    label.appendChild(checkbox);
-    label.appendChild(text);
+  item.appendChild(marker);
+  item.appendChild(text);
 
-    if (action.impact) {
-      const badge = document.createElement("span");
-      badge.className = "badge badge-positive";
-      badge.style.marginLeft = "auto";
-      badge.textContent = action.impact;
-      label.appendChild(badge);
-    }
-    actionsEl.appendChild(label);
-  });
+  if (action.impact) {
+    const badge = document.createElement("span");
+    badge.className = "badge badge-positive action-impact";
+    badge.textContent = action.impact;
+
+    item.appendChild(badge);
+  }
+
+  actionsEl.appendChild(item);
+});
 
   if (window.lucide) lucide.createIcons();
 }
