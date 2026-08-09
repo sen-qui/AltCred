@@ -105,11 +105,11 @@
       <section id="page-home" class="page-view active">
 
         <header class="page-header">
-          <h1 class="page-title">Good morning, Arjun</h1>
+          <h1 class="page-title">Hello!</h1>
           <p class="page-subtitle">Let’s build a stronger financial future.</p>
         </header>
 
-       <!-- TWO-COLUMN HEALTH GRID -->
+        <!-- TWO-COLUMN HEALTH GRID -->
         <div class="card grid-2">
           
           <!-- Left Side: Big Numbers -->
@@ -120,17 +120,21 @@
                 <span class="health-score">--</span>
                 <span class="health-max">/ 900</span>
               </div>
-              <span class="badge badge-positive" id="health-band-badge">Loading...</span>
             </div>
             <p class="home-description">Your baseline credibility based on recent behavior.</p>
           </div>
           
-          <!-- Right Side: Speedometer Graphic -->
+          <!-- Right Side: Speedometer Graphic with Badge Floating in Center -->
           <div style="display: flex; flex-direction: column;">
             <div class="card-title">CURRENT SCORE GAUGE</div>
-            <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding-top: 20px;">
-              <div style="width: 100%; max-width: 260px;">
+            <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding-top: 10px;">
+              <div style="width: 100%; max-width: 260px; position: relative;">
                 <canvas id="scoreGaugeChart"></canvas>
+                
+                <!-- Speedometer status badge floating over the bottom arch -->
+                <div style="position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center;">
+                  <span class="badge badge-warning" id="health-band-badge">Loading...</span>
+                </div>
               </div>
             </div>
           </div>

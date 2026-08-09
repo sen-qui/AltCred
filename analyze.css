@@ -50,7 +50,7 @@
 
   /* ---------- LAYOUT ---------- */
 
-  --sidebar-width: 240px;
+  --sidebar-width: 250px;
 
   /* ---------- RADII ---------- */
 
@@ -155,20 +155,18 @@ body {
 
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
 
-  padding: 28px 16px 18px;
+  padding: 26px 15px 18px;
 
-  background:
-    linear-gradient(
-      180deg,
-      #ffffff 0%,
-      #fbfbfe 100%
-    );
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 
-  border-right: 1px solid var(--border-soft);
+  border-right: 1px solid var(--border);
 
   box-shadow:
-    5px 0 22px rgba(16, 24, 40, 0.025);
+    8px 0 30px rgba(15, 23, 42, 0.025);
 
   z-index: 100;
 
@@ -176,37 +174,44 @@ body {
     sidebarEnter 650ms var(--ease-smooth) both;
 }
 
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  right: -1px;
+  width: 1px;
+  height: 150px;
+  background: linear-gradient(to bottom, transparent, rgba(79, 70, 229, 0.55), transparent);
+  opacity: 0.7;
+}
+
 
 /* ---------- BRAND ---------- */
 
 .brand {
-  padding: 4px 12px 34px;
+  padding: 3px 10px 28px;
 
   animation:
     brandEnter 700ms var(--ease-smooth) 80ms both;
 }
 
 .brand-title {
-  color: var(--text-main);
-
-  font-size: 20px;
-  font-weight: 750;
-
-  letter-spacing: -0.7px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 3px;
 }
 
 .brand-subtitle {
-  margin-top: 2px;
-
-  color: var(--primary);
-
-  font-size: 10px;
-  font-weight: 700;
-
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
-
-  opacity: 0.85;
+  font-size: 0.92rem;
+  font-weight: 750;
+  color: var(--text-main);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  opacity: 1;
 }
 
 
@@ -234,27 +239,28 @@ body {
 
   gap: 12px;
 
-  padding: 10px 12px;
+  padding: 11px 12px;
 
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: 11px;
 
   background: transparent;
 
   color: var(--text-muted);
 
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 0.84rem;
+  font-weight: 550;
 
   text-decoration: none;
 
   cursor: pointer;
 
   transition:
-    background var(--fast),
-    color var(--fast),
-    border-color var(--fast),
-    transform var(--fast);
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .nav-btn span {
@@ -262,29 +268,29 @@ body {
 }
 
 .nav-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 
   flex-shrink: 0;
 
-  stroke-width: 1.8;
+  stroke-width: 1.9;
 
   transition:
-    transform var(--fast),
-    color var(--fast);
+    transform 180ms ease,
+    color 180ms ease;
 }
 
 
 /* ---------- HOVER ---------- */
 
 .nav-btn:hover {
-  background: #f7f7fb;
+  background: rgba(79, 70, 229, 0.055);
 
   color: var(--text-main);
 
-  border-color: var(--border-soft);
+  border-color: rgba(79, 70, 229, 0.08);
 
-  transform: translateX(3px);
+  transform: translateX(2px);
 }
 
 .nav-btn:hover svg {
@@ -297,22 +303,24 @@ body {
 /* ---------- ACTIVE ---------- */
 
 .nav-btn.active {
+  position: relative;
+
   color: var(--primary);
 
-  font-weight: 650;
+  font-weight: 700;
 
   background:
     linear-gradient(
-      90deg,
-      rgba(79, 70, 229, 0.09),
-      rgba(79, 70, 229, 0.025)
+      135deg,
+      rgba(79, 70, 229, 0.12),
+      rgba(79, 70, 229, 0.055)
     );
 
   border-color:
-    rgba(79, 70, 229, 0.10);
+    rgba(79, 70, 229, 0.11);
 
   box-shadow:
-    inset 0 0 20px rgba(79, 70, 229, 0.025);
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .nav-btn.active::before {
@@ -320,26 +328,31 @@ body {
 
   position: absolute;
 
-  left: -17px;
+  left: -15px;
   top: 50%;
 
   width: 3px;
-  height: 23px;
+  height: 22px;
 
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 5px 5px 0;
 
-  background: var(--primary);
+  background: linear-gradient(to bottom, #818cf8, var(--primary));
 
   transform: translateY(-50%);
 
   box-shadow:
-    0 0 12px rgba(79, 70, 229, 0.3);
+    0 0 12px rgba(79, 70, 229, 0.22);
 }
 
 .nav-btn.active svg {
   color: var(--primary);
 
-  stroke-width: 2;
+  stroke-width: 2.3;
+}
+
+.sidebar-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
 }
 
 
@@ -354,9 +367,9 @@ body {
 
   margin-left: var(--sidebar-width);
 
-  padding: 34px;
+  padding: 42px 48px 54px;
 
-  max-width: 1240px;
+  max-width: 1368px;
 
   min-height: 100vh;
 
@@ -382,29 +395,42 @@ body {
    ========================================================================== */
 
 .page-header {
-  margin-bottom: 2px;
+  margin-bottom: 4px;
+  position: relative;
 
   animation:
     headerEnter 700ms var(--ease-smooth) 150ms both;
 }
 
+.page-header::after {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), #818cf8);
+  box-shadow: 0 3px 12px rgba(79, 70, 229, 0.22);
+}
+
 .page-title {
   color: var(--text-main);
 
-  font-size: 24px;
-  font-weight: 750;
+  font-size: clamp(1.65rem, 2.4vw, 2rem);
+  font-weight: 760;
 
-  line-height: 1.2;
+  line-height: 1.15;
 
-  letter-spacing: -0.7px;
+  letter-spacing: -0.045em;
 }
 
 .page-subtitle {
-  margin-top: 6px;
+  margin-top: 7px;
 
   color: var(--text-muted);
 
-  font-size: 13px;
+  font-size: 0.88rem;
+  max-width: 620px;
 }
 
 
@@ -418,7 +444,7 @@ body {
   grid-template-columns:
     repeat(2, minmax(0, 1fr));
 
-  gap: 20px;
+  gap: 24px;
 }
 
 
@@ -431,12 +457,7 @@ body {
 
   overflow: hidden;
 
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff 0%,
-      #fcfcff 100%
-    );
+  background: rgba(255, 255, 255, 0.86);
 
   border: 1px solid var(--border);
 
@@ -444,19 +465,35 @@ body {
 
   box-shadow: var(--shadow-sm);
 
+  padding: 24px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
   transition:
     transform var(--normal),
     border-color var(--normal),
     box-shadow var(--normal);
 }
 
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.22), transparent);
+  opacity: 0.75;
+}
+
 .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 
   border-color:
-    rgba(79, 70, 229, 0.14);
+    rgba(79, 70, 229, 0.13);
 
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 18px 45px rgba(16, 24, 40, 0.10), 0 5px 15px rgba(79, 70, 229, 0.06);
 }
 
 .card > * {
@@ -474,14 +511,14 @@ body {
   align-items: center;
   justify-content: space-between;
 
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 
-  color: var(--text-main);
+  color: var(--text-muted);
 
-  font-size: 11px;
-  font-weight: 750;
+  font-size: 0.7rem;
+  font-weight: 800;
 
-  letter-spacing: 0.75px;
+  letter-spacing: 0.085em;
 
   text-transform: uppercase;
 }
@@ -498,7 +535,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
 
-  padding: 22px;
+  padding: 24px;
 
   animation:
     cardReveal 650ms var(--ease-smooth) 220ms both;
@@ -536,7 +573,7 @@ body {
 }
 
 .card-footer {
-  padding-top: 12px;
+  padding-top: 14px;
 
   color: var(--text-muted);
 
@@ -555,9 +592,10 @@ body {
   display: flex;
   flex-direction: column;
 
-  gap: 8px;
+  gap: 10px;
 
   list-style: none;
+  margin-top: 2px;
 }
 
 .telemetry-list li {
@@ -567,12 +605,16 @@ body {
 
   gap: 16px;
 
-  min-height: 43px;
+  min-height: 48px;
 
-  padding: 9px 11px;
+  padding: 12px 14px;
 
   background:
-    rgba(250, 251, 255, 0.8);
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #fafbff
+    );
 
   border:
     1px solid var(--border-soft);
@@ -582,6 +624,9 @@ body {
   color: var(--text-secondary);
 
   font-size: 11px;
+
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.02);
 
   transition:
     transform var(--fast),
@@ -596,9 +641,10 @@ body {
   background: #ffffff;
 
   border-color:
-    rgba(79, 70, 229, 0.12);
+    rgba(79, 70, 229, 0.14);
 
-  box-shadow: var(--shadow-xs);
+  box-shadow:
+    0 4px 12px rgba(16, 24, 40, 0.04);
 }
 
 .mono {
@@ -608,8 +654,9 @@ body {
 
   font-family: var(--font-mono);
 
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
 }
 
 
@@ -623,7 +670,7 @@ body {
   width: 100%;
   height: 260px;
 
-  margin-top: 4px;
+  margin-top: 6px;
 
   background: transparent;
 }
@@ -721,12 +768,23 @@ body {
    RESPONSIVE
    ========================================================================== */
 
-@media (max-width: 900px) {
-
-  .main-wrapper {
-    padding: 28px;
+@media (max-width: 1100px) {
+  .sidebar {
+    display: none;
   }
 
+  .main-wrapper {
+    margin-left: 0;
+    padding: 34px 24px 95px;
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 800px) {
   .grid-2 {
     grid-template-columns: 1fr;
   }
@@ -745,33 +803,33 @@ body {
     margin-left: 0;
 
     padding:
-      20px
+      24px
       16px
-      40px;
+      95px;
   }
 
   .page-view {
-    gap: 18px;
+    gap: 22px;
   }
 
   .page-title {
-    font-size: 21px;
+    font-size: 1.5rem;
   }
 
   .page-subtitle {
-    font-size: 12px;
+    font-size: 0.88rem;
   }
 
   .grid-2 {
     grid-template-columns: 1fr;
 
-    gap: 16px;
+    gap: 20px;
   }
 
   .data-card {
     min-height: 165px;
 
-    padding: 20px;
+    padding: 22px;
   }
 
   .score-display {
@@ -788,13 +846,13 @@ body {
 
   .main-wrapper {
     padding:
-      18px
-      13px
-      30px;
+      24px
+      14px
+      95px;
   }
 
   .page-title {
-    font-size: 20px;
+    font-size: 1.5rem;
   }
 
   .data-card {
@@ -879,45 +937,7 @@ input:focus-visible {
 ::-webkit-scrollbar-thumb:hover {
   background: #98a2b3;
 }
-/* =========================================================
-   ANALYZE — SPACING FIX
-   ========================================================= */
 
-/* All cards need consistent internal spacing */
-.card {
-  padding: 22px;
-}
-
-/* Data cards already use their own padding */
-.data-card {
-  padding: 22px;
-}
-
-/* Keep card titles away from edges */
-.card-title {
-  margin-bottom: 14px;
-}
-
-/* Chart needs breathing room */
-.chart-container {
-  margin-top: 6px;
-}
-
-/* Raw metric list */
-.telemetry-list {
-  margin-top: 2px;
-}
-
-/* Prevent the page header from feeling cramped */
-.page-header {
-  padding-top: 2px;
-  margin-bottom: 4px;
-}
-
-/* Give the whole content a little more breathing room */
-.main-wrapper {
-  padding-top: 38px;
-}
 /* =========================================================
    RAW METRIC VALUES — TYPOGRAPHY POLISH
    ========================================================= */
@@ -939,45 +959,4 @@ input:focus-visible {
 
 .telemetry-list li:hover span:first-child {
   color: var(--primary);
-}
-
-
-/* Metric value on the right */
-
-.telemetry-list .mono {
-  color: var(--primary);
-
-  font-size: 12px;
-  font-weight: 700;
-
-  letter-spacing: -0.2px;
-
-  font-family: var(--font-mono);
-}
-.telemetry-list li {
-  min-height: 48px;
-
-  padding: 11px 13px;
-
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff,
-      #fafbff
-    );
-
-  border-color: var(--border-soft);
-
-  box-shadow:
-    0 1px 2px rgba(16, 24, 40, 0.02);
-}
-
-.telemetry-list li:hover {
-  transform: translateX(3px);
-
-  border-color:
-    rgba(79, 70, 229, 0.14);
-
-  box-shadow:
-    0 4px 12px rgba(16, 24, 40, 0.04);
 }

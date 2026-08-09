@@ -116,7 +116,7 @@ async function loadAiInsights(profileData) {
   const priorityEl = document.getElementById("ai-priority");
   if (!summaryEl) return;
 
-  summaryEl.textContent = "Analysing your latest financial behaviour with Qwen…";
+  summaryEl.textContent = "Analysing your latest financial behaviour with Local LLM…";
   if (actionsEl) actionsEl.innerHTML = "";
   if (priorityEl) priorityEl.style.display = "none";
 
