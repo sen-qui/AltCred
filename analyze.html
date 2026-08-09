@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engine Telemetry - Credit for the Invisible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="./analyze.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- SIDEBAR (Unchanged structure, updated aesthetics) -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-title">Credit</div>
+          <div class="brand-subtitle">For the Invisible</div>
+        </div>
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="home.html" class="nav-btn"><i data-lucide="layout-dashboard"></i>Home</a></li>
+            <li class="nav-item"><a href="analyze.html" class="nav-btn active"><i data-lucide="cpu"></i>Engine</a></li>
+            <li class="nav-item"><a href="bank-sync.html" class="nav-btn"><i data-lucide="terminal"></i>Bank Sync</a></li>
+            <li class="nav-item"><a href="progress.html" class="nav-btn"><i data-lucide="git-commit"></i>Progress</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="main-wrapper">
+      <section id="page-analyze" class="page-view active">
+        <header class="page-header">
+          <h1 class="page-title">Engine Telemetry</h1>
+          <p class="page-subtitle">Deterministic feature breakdown and data confidence metrics.</p>
+        </header>
+
+        <!-- CORE SCORE & DCF -->
+        <div class="grid-2">
+          <div class="card data-card">
+            <div class="card-title">COMPUTED SCORE</div>
+            <div class="score-display" id="analyze-score">--</div>
+            <div class="card-footer">Range: 300 - 900</div>
+          </div>
+          <div class="card data-card">
+            <div class="card-title">DATA CONFIDENCE FACTOR (DCF)</div>
+            <div class="score-display" id="analyze-dcf">--%</div>
+            <div class="card-footer" id="dcf-status">Awaiting payload...</div>
+          </div>
+        </div>
+
+        <!-- ENGINE WEIGHTS VISUALIZATION -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">FEATURE WEIGHT IMPACT</div>
+            <div class="chart-container">
+              <canvas id="engineWeightsChart"></canvas>
+            </div>
+          </div>
+          
+          <div class="card list-card">
+            <div class="card-title">RAW METRIC VALUES</div>
+            <ul class="telemetry-list" id="telemetry-list">
+              <li><span>Utility Payment Regularity</span><span class="mono">--</span></li>
+              <li><span>Cash Inflow Stability</span><span class="mono">--</span></li>
+              <li><span>Recurring Outflow Ratio</span><span class="mono">--</span></li>
+              <li><span>Transaction Consistency</span><span class="mono">--</span></li>
+              <li><span>Investment Regularity</span><span class="mono">--</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+  <script src="./analyze.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress - Credit for the Invisible</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="./progress.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-title">Credit</div>
+          <div class="brand-subtitle">For the Invisible</div>
+        </div>
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="home.html" class="nav-btn"><i data-lucide="layout-dashboard"></i>Home</a></li>
+            <li class="nav-item"><a href="analyze.html" class="nav-btn"><i data-lucide="bar-chart-2"></i>Analyze</a></li>
+            <li class="nav-item"><a href="bank-sync.html" class="nav-btn"><i data-lucide="landmark"></i>Bank Sync</a></li>
+            <li class="nav-item"><a href="progress.html" class="nav-btn active"><i data-lucide="trending-up"></i>Progress</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <button class="nav-btn"><i data-lucide="settings"></i>Settings</button>
+      </div>
+    </aside>
+
+    <nav class="mobile-nav">
+      <ul class="mobile-nav-list">
+        <li><a href="home.html"><i data-lucide="layout-dashboard"></i><span>Home</span></a></li>
+        <li><a href="analyze.html"><i data-lucide="bar-chart-2"></i><span>Analyze</span></a></li>
+        <li><a href="bank-sync.html"><i data-lucide="landmark"></i><span>Bank Sync</span></a></li>
+        <li><a href="progress.html" class="active"><i data-lucide="trending-up"></i><span>Progress</span></a></li>
+      </ul>
+    </nav>
+
+    <main class="main-wrapper">
+      <section class="page-view">
+        <header class="page-header">
+          <h1 class="page-title">Progress</h1>
+          <p class="page-subtitle">Track how your financial behavior changes over time.</p>
+        </header>
+
+        <div class="card">
+          <div class="card-title">FINANCIAL HEALTH TREND</div>
+          <div class="chart-container"><canvas id="progressHealthChart"></canvas></div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span class="summary-label">CURRENT HEALTH</span>
+            <div class="summary-value" id="progress-current">-- <span>/ 900</span></div>
+            <div class="summary-change positive" id="progress-change">+0 points</div>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">PREVIOUS HEALTH</span>
+            <div class="summary-value" id="progress-previous">-- <span>/ 900</span></div>
+            <div class="summary-change">Last assessment</div>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">OVERALL TREND</span>
+            <div class="summary-value trend-value" id="progress-trend-label">Analyzing</div>
+            <div class="summary-change positive" id="progress-trend-pct">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">CATEGORY IMPROVEMENTS <span class="card-title-sub">PREVIOUS VS CURRENT</span></div>
+          <div class="improvement-list">
+            <div class="improvement-item">
+              <div class="improvement-header">
+                <div><div class="improvement-name">Payment Reliability</div><div class="improvement-values" id="val-payment">—</div></div>
+                <span class="improvement-change" id="change-payment">—</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="fill-payment" style="width: 0%;"></div></div>
+            </div>
+            <div class="improvement-item">
+              <div class="improvement-header">
+                <div><div class="improvement-name">Income Stability</div><div class="improvement-values" id="val-income">—</div></div>
+                <span class="improvement-change" id="change-income">—</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="fill-income" style="width: 0%;"></div></div>
+            </div>
+            <div class="improvement-item">
+              <div class="improvement-header">
+                <div><div class="improvement-name">Spending Stability</div><div class="improvement-values" id="val-spending">—</div></div>
+                <span class="improvement-change" id="change-spending">—</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="fill-spending" style="width: 0%;"></div></div>
+            </div>
+            <div class="improvement-item">
+              <div class="improvement-header">
+                <div><div class="improvement-name">Transaction Consistency</div><div class="improvement-values" id="val-consistency">—</div></div>
+                <span class="improvement-change" id="change-consistency">—</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="fill-consistency" style="width: 0%;"></div></div>
+            </div>
+            <div class="improvement-item">
+              <div class="improvement-header">
+                <div><div class="improvement-name">Balance Stability</div><div class="improvement-values" id="val-balance">—</div></div>
+                <span class="improvement-change" id="change-balance">—</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="fill-balance" style="width: 0%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">WHAT IMPROVED</div>
+          <div class="insight-list">
+            <div class="insight-item">
+              <div class="insight-icon positive-icon"><i data-lucide="check"></i></div>
+              <div>
+                <strong>Engine successfully synchronized</strong>
+                <p>Your real transaction history is now actively driving your alternative metrics and score calculation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="./progress.js"></script>
+</body>
+</html>

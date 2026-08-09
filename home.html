@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Credit for the Invisible</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="./home.css">
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-title">Credit</div>
+          <div class="brand-subtitle">For the Invisible</div>
+        </div>
+
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="home.html" class="nav-btn active">
+                <i data-lucide="layout-dashboard"></i>
+                Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="analyze.html" class="nav-btn">
+                <i data-lucide="bar-chart-2"></i>
+                Analyze
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="bank-sync.html" class="nav-btn">
+                <i data-lucide="landmark"></i>
+                Bank Sync
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="progress.html" class="nav-btn">
+                <i data-lucide="trending-up"></i>
+                Progress
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-btn" onclick="alert('Settings view is simplified for demo.')">
+              <i data-lucide="settings"></i>
+              Settings
+            </button>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-nav">
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item">
+          <a href="home.html" class="nav-btn active">
+            <i data-lucide="layout-dashboard"></i>
+            Home
+          </a>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="analyze.html" class="nav-btn">
+            <i data-lucide="bar-chart-2"></i>
+            Analyze
+          </a>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="bank-sync.html" class="nav-btn">
+            <i data-lucide="landmark"></i>
+            Bank Sync
+          </a>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="progress.html" class="nav-btn">
+            <i data-lucide="trending-up"></i>
+            Progress
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+      <section id="page-home" class="page-view active">
+
+        <header class="page-header">
+          <h1 class="page-title">Good morning, Arjun</h1>
+          <p class="page-subtitle">Let’s build a stronger financial future.</p>
+        </header>
+
+        <div class="card grid-2">
+          <div>
+            <div class="card-title">Financial Health</div>
+            <div class="health-hero">
+              <div class="health-score-group">
+                <span class="health-score">--</span>
+                <span class="health-max">/ 900</span>
+              </div>
+              <span class="badge badge-positive">Good</span>
+            </div>
+            <div class="trend-indicator">
+              <i data-lucide="arrow-up-right"></i>
+              +7 points this month
+            </div>
+            <p class="home-description">Your baseline credibility is growing steadily based on recent behavior.</p>
+          </div>
+          <div>
+            <div class="card-title">5-Month Trend</div>
+            <div class="chart-container">
+              <canvas id="homeHealthChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-label">Key Behavioral Drivers</h2>
+          <div class="grid-5">
+            <div class="metric-card">
+              <div>
+                <div class="metric-header">Payment Reliability</div>
+                <div class="metric-value">90%</div>
+              </div>
+              <div class="metric-footer"><span class="badge badge-positive">Excellent</span></div>
+            </div>
+            <div class="metric-card">
+              <div>
+                <div class="metric-header">Income Stability</div>
+                <div class="metric-value">82%</div>
+              </div>
+              <div class="metric-footer"><span class="badge badge-positive">Good</span></div>
+            </div>
+            <div class="metric-card">
+              <div>
+                <div class="metric-header">Spending Stability</div>
+                <div class="metric-value">64%</div>
+              </div>
+              <div class="metric-footer"><span class="badge badge-warning">Needs Work</span></div>
+            </div>
+            <div class="metric-card">
+              <div>
+                <div class="metric-header">Transaction Consistency</div>
+                <div class="metric-value">78%</div>
+              </div>
+              <div class="metric-footer"><span class="badge badge-positive">Good</span></div>
+            </div>
+            <div class="metric-card">
+              <div>
+                <div class="metric-header">Balance Stability</div>
+                <div class="metric-value">70%</div>
+              </div>
+              <div class="metric-footer"><span class="badge badge-positive">Good</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card coach-card" id="ai-insights-card">
+          <div class="card-title coach-title">
+            <div class="ai-title-group">
+              <div class="ai-icon"><i data-lucide="sparkles"></i></div>
+              <div>
+                <span class="ai-title">AI INSIGHTS</span>
+                <span class="ai-subtitle">Personalized financial guidance</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm ai-refresh" id="ai-refresh-btn">
+              <i data-lucide="refresh-cw"></i> Refresh
+            </button>
+          </div>
+
+          <p id="ai-summary" class="ai-summary">Loading personalised insights…</p>
+
+          <div id="ai-priority" class="ai-priority">
+            <div class="priority-label">Top priority</div>
+            <h4 id="ai-priority-title"></h4>
+            <p id="ai-priority-body"></p>
+          </div>
+
+          <div class="ai-actions-wrapper">
+            <div class="card-title">SUGGESTED ACTIONS TO RAISE YOUR SCORE</div>
+            <div class="action-step-list" id="ai-actions"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card bottom-card">
+            <div>
+              <div class="card-title">
+                <span>BIGGEST OPPORTUNITY</span>
+                <i data-lucide="compass" class="primary-icon"></i>
+              </div>
+              <h3 class="opportunity-title">Improve spending consistency</h3>
+              <p class="opportunity-description">Your spending varies significantly from month to month, which impacts your overall stability profile.</p>
+            </div>
+            <div>
+              <a class="btn btn-secondary btn-sm" href="analyze.html">
+                See details <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="card bottom-card">
+            <div>
+              <div class="card-title">PROGRESS OVERVIEW</div>
+              <div class="progress-overview">
+                <div><span>Financial Health</span><strong>+7 pts</strong></div>
+                <div><span>Payment Reliability</span><strong>+6%</strong></div>
+                <div><span>Spending Stability</span><strong>+8%</strong></div>
+              </div>
+            </div>
+            <div class="full-width-button">
+              <a class="btn btn-secondary btn-sm" href="progress.html">View Full Timeline</a>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="./home.js"></script>
+</body>
+</html>

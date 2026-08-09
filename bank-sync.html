@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Sync - Credit for the Invisible</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./bank-sync.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-title">Credit</div>
+          <div class="brand-subtitle">For the Invisible</div>
+        </div>
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="home.html" class="nav-btn"><i data-lucide="layout-dashboard"></i>Home</a></li>
+            <li class="nav-item"><a href="analyze.html" class="nav-btn"><i data-lucide="bar-chart-2"></i>Analyze</a></li>
+            <li class="nav-item"><a href="bank-sync.html" class="nav-btn active"><i data-lucide="landmark"></i>Bank Sync</a></li>
+            <li class="nav-item"><a href="progress.html" class="nav-btn"><i data-lucide="trending-up"></i>Progress</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <ul class="nav-list">
+          <li class="nav-item"><button class="nav-btn" onclick="alert('Settings view is simplified for demo.')"><i data-lucide="settings"></i>Settings</button></li>
+        </ul>
+      </div>
+    </aside>
+
+    <nav class="mobile-nav">
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item"><a href="home.html" class="nav-btn"><i data-lucide="layout-dashboard"></i>Home</a></li>
+        <li class="mobile-nav-item"><a href="analyze.html" class="nav-btn"><i data-lucide="bar-chart-2"></i>Analyze</a></li>
+        <li class="mobile-nav-item"><a href="bank-sync.html" class="nav-btn active"><i data-lucide="landmark"></i>Bank Sync</a></li>
+        <li class="mobile-nav-item"><a href="progress.html" class="nav-btn"><i data-lucide="trending-up"></i>Progress</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-wrapper">
+      <section class="page-view active">
+        <header class="page-header">
+          <h1 class="page-title">Bank Sync</h1>
+          <p class="page-subtitle">Upload your monthly bank statement PDF to parse transactions and recalculate your alternative score.</p>
+        </header>
+
+        <div class="card">
+          <div class="card-title">
+            <span>UPLOAD BANK STATEMENT</span>
+            <i data-lucide="file-text" class="shield-icon"></i>
+          </div>
+          <p class="description">Select your monthly bank statement in PDF format. Our parser will automatically extract your transactions and recalculate your credit score securely.</p>
+
+          <form id="upload-form" enctype="multipart/form-data">
+            <div class="input-grid">
+              <div class="field" style="grid-column: span 2;">
+                <label for="statement-file" class="field-label">Select Bank Statement (PDF)</label>
+                <input id="statement-file" type="file" accept=".pdf" required style="padding: 10px; border: 1px dashed var(--border-color, #e2e8f0); border-radius: 6px; width: 100%; background: #fff;">
+              </div>
+            </div>
+
+            <div class="sync-action" style="margin-top: 16px;">
+              <button type="submit" class="btn btn-primary" id="aa-connect-btn">
+                <i data-lucide="upload" class="button-icon"></i> Upload &amp; Analyze Statement
+              </button>
+              <span class="badge badge-neutral" id="aa-status">Waiting for file</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" id="aa-result-card" style="display: none;">
+          <div class="card-title">RECALCULATED SCORE</div>
+          <div class="health-hero">
+            <div class="health-score-group">
+              <span class="health-score" id="aa-score">--</span>
+              <span class="health-max">/ 900</span>
+            </div>
+            <span class="badge badge-positive" id="aa-score-band">—</span>
+          </div>
+
+          <div style="margin-top: 24px; margin-bottom: 24px;">
+            <div class="card-title" style="font-size: 13px; margin-bottom: 12px; color: var(--text-muted);">TAILORED LOAN ELIGIBILITY SCORES</div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+              <div style="padding: 14px; background: rgba(0,0,0,0.02); border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0);">
+                <div style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Auto Loan</div>
+                <div id="sub-score-auto" style="font-size: 20px; font-weight: 700; margin-top: 4px;">—</div>
+              </div>
+              <div style="padding: 14px; background: rgba(0,0,0,0.02); border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0);">
+                <div style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Education Loan</div>
+                <div id="sub-score-edu" style="font-size: 20px; font-weight: 700; margin-top: 4px;">—</div>
+              </div>
+              <div style="padding: 14px; background: rgba(0,0,0,0.02); border-radius: 8px; border: 1px solid var(--border-color, #e2e8f0);">
+                <div style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Personal Loan</div>
+                <div id="sub-score-personal" style="font-size: 20px; font-weight: 700; margin-top: 4px;">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="aa-breakdown"></div>
+        </div>
+
+        <div class="card" id="aa-tx-card" style="display: none;">
+          <div class="card-title">
+            <span>FETCHED TRANSACTIONS</span>
+            <span class="badge badge-neutral" id="aa-tx-count">0</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="transaction-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th class="amount-column">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="aa-tx-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="./bank-sync.js"></script>
+</body>
+</html>
