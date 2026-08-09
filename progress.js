@@ -10,9 +10,22 @@ async function loadProgressData() {
     
     const data = await response.json();
     
-    // 1. Update Top Summary Cards
-    document.getElementById("progress-current").innerHTML = `${data.score} <span>/ 900</span>`;
-    document.getElementById("progress-previous").innerHTML = `${Math.max(300, data.score - 12)} <span>/ 900</span>`;
+    // 1. Update Top Summary Cards with REAL math
+    const currentScore = data.score || 300;
+    const prevScore = data.previousScore || 300;
+    const pointDifference = currentScore - prevScore;
+    
+    document.getElementById("progress-current").innerHTML = `${currentScore} <span>/ 900</span>`;
+    document.getElementById("progress-previous").innerHTML = `${prevScore} <span>/ 900</span>`;
+    
+    // Update the delta text (+ or - points)
+    const changeEl = document.getElementById("progress-change");
+    if (changeEl) {
+        const sign = pointDifference >= 0 ? "+" : "";
+        changeEl.textContent = `${sign}${pointDifference} points`;
+        changeEl.className = `summary-change ${pointDifference >= 0 ? 'positive' : 'negative'}`;
+    }
+
     document.getElementById("progress-trend-label").textContent = data.band || "Stable";
     
     // 2. Populate Category Improvements
@@ -24,7 +37,7 @@ async function loadProgressData() {
     updateProgressRow("balance", metrics.investmentRegularity);
 
     // 3. Render Progress Timeline Chart
-    renderProgressChart(data.score);
+    renderProgressChart(currentScore, prevScore);
 
   } catch (error) {
     console.error("Error loading progress data:", error);
@@ -44,16 +57,15 @@ function updateProgressRow(id, value) {
   }
 }
 
-function renderProgressChart(currentScore) {
+function renderProgressChart(currentScore, prevScore) {
   const canvas = document.getElementById("progressHealthChart");
   if (!canvas || typeof Chart === "undefined") return;
 
   const ctx = canvas.getContext("2d");
   
-  // Create realistic historical curve scaling up to the current calculated score
-  const base = Math.max(300, currentScore - 40);
-  const mid1 = Math.max(300, currentScore - 25);
-  const mid2 = Math.max(300, currentScore - 12);
+  // Use the REAL previous score for Month 4, simulate older history for visual curve
+  const base = Math.max(300, prevScore - 25);
+  const mid1 = Math.max(300, prevScore - 10);
 
   new Chart(ctx, {
     type: "line",
@@ -61,7 +73,7 @@ function renderProgressChart(currentScore) {
       labels: ["Month 1", "Month 2", "Month 3", "Month 4", "Current"],
       datasets: [{
         label: "Credit Health Score",
-        data: [base, mid1, mid1 + 5, mid2, currentScore],
+        data: [base, mid1, mid1 + 5, prevScore, currentScore], // Plugged real previous score here!
         borderColor: "#4f46e5",
         backgroundColor: "rgba(79, 70, 229, 0.08)",
         fill: true,

@@ -58,50 +58,56 @@ app.post('/api/upload-statement', upload.single('statement'), async (req, res) =
             return res.status(400).json({ error: "No valid transactions could be extracted from this PDF format." });
         }
 
-        // 2. SAVE the parsed transactions globally so the Dashboard can read them later!
-        currentSessionTransactions = rawTransactions;
+        // --- THE FIX: Normalize data for the new engine ---
+        const normalizedTransactions = rawTransactions.map(tx => ({
+            date: tx.timestamp || tx.date, // Map timestamp to date
+            description: tx.vpa || tx.description || 'Unknown',
+            category: tx.category || 'Other',
+            // Assign positive for credit, negative for debit
+            amount: tx.direction === 'credit' ? parseFloat(tx.amount) : -Math.abs(parseFloat(tx.amount)),
+            balance: tx.balance ? parseFloat(tx.balance) : undefined
+        }));
 
-        // 3. Run the deterministic scoring engine
-        const scoringResult = computeCreditScore(rawTransactions);
+        // 2. SAVE the normalized transactions globally so the Dashboard can read them later!
+        currentSessionTransactions = normalizedTransactions;
+
+        // 3. Run the deterministic scoring engine on the NORMALIZED data
+        const scoringResult = computeCreditScore(normalizedTransactions);
 
         const responsePayload = {
             accountMasked: source === "phonepe" ? "PHONEPE STATEMENT ****PDF" : "GPAY STATEMENT ****PDF",
             score: scoringResult.score,
-            band: scoringResult.score >= 750 ? "Excellent" : scoringResult.score >= 650 ? "Good" : "Fair",
+            band: scoringResult.band, 
             loanSubScores: scoringResult.loanSubScores,
             breakdown: [
                 {
                     label: "Payment Reliability",
                     detail: "Utility & recurring commitments regularity",
-                    value: Math.round(scoringResult.features.utilityPaymentRegularity.value * 100)
+                    value: scoringResult.metrics.paymentReliability
                 },
                 {
                     label: "Income Stability",
                     detail: "Cash inflow consistency over time",
-                    value: Math.round(scoringResult.features.cashInflowStability.value * 100)
+                    value: scoringResult.metrics.incomeStability
                 },
                 {
                     label: "Spending Stability",
                     detail: "Normalized recurring outflow ratio",
-                    value: Math.round(scoringResult.features.recurringOutflowRatio.normalizedValue * 100)
+                    value: scoringResult.metrics.spendingStability
                 },
                 {
                     label: "Transaction Consistency",
                     detail: "Other recurring regularity and cadence",
-                    value: Math.round(scoringResult.features.otherRecurringRegularity.value * 100)
+                    value: scoringResult.metrics.transactionConsistency
                 },
                 {
                     label: "Investment Regularity",
                     detail: "SIP and savings consistency",
-                    value: Math.round(scoringResult.features.investmentPaymentRegularity.value * 100)
+                    value: scoringResult.metrics.investmentRegularity
                 }
             ],
-            transactions: rawTransactions.map(tx => ({
-                date: tx.timestamp,
-                description: `${tx.vpa} (${tx.category || 'General'})`,
-                category: tx.category || 'Other',
-                amount: tx.direction === 'credit' ? tx.amount : -tx.amount
-            }))
+            // Use normalized data for the frontend table as well
+            transactions: normalizedTransactions
         };
 
         res.json(responsePayload);
@@ -115,23 +121,48 @@ app.post('/api/upload-statement', upload.single('statement'), async (req, res) =
 // Dashboard Route
 app.get('/api/dashboard', (req, res) => {
     try {
-        // Now it pulls dynamically from whatever PDF was just uploaded!
         const rawTransactions = currentSessionTransactions;
         
+        if (!rawTransactions || rawTransactions.length === 0) {
+            return res.json({ score: 300, previousScore: 300, band: "Insufficient Data" });
+        }
+
+        // 1. Calculate Current Health (All Data)
         const scoringResult = computeCreditScore(rawTransactions);
+
+        // 2. Find the most recent month in the dataset
+        let maxTime = 0;
+        rawTransactions.forEach(tx => {
+            const time = new Date(tx.date).getTime();
+            if (time > maxTime) maxTime = time;
+        });
+        
+        const latestDate = new Date(maxTime);
+        const latestMonth = latestDate.getMonth();
+        const latestYear = latestDate.getFullYear();
+
+        // 3. Filter out the latest month to simulate the "Previous" state
+        const previousTransactions = rawTransactions.filter(tx => {
+            const txDate = new Date(tx.date);
+            return !(txDate.getFullYear() === latestYear && txDate.getMonth() === latestMonth);
+        });
+
+        // 4. Calculate Previous Health (Historical Data Only)
+        const previousScoringResult = computeCreditScore(previousTransactions);
 
         res.json({
             score: scoringResult.score,
-            band: scoringResult.score >= 750 ? "Excellent" : scoringResult.score >= 650 ? "Good" : "Fair",
-            loanSubScores: scoringResult.loanSubScores,
+            previousScore: previousScoringResult.score, // <--- Passing the real historical score!
+            band: scoringResult.band,
             metrics: {
-                paymentReliability: Math.round(scoringResult.features.utilityPaymentRegularity.value * 100),
-                incomeStability: Math.round(scoringResult.features.cashInflowStability.value * 100),
-                spendingStability: Math.round(scoringResult.features.recurringOutflowRatio.normalizedValue * 100),
-                transactionConsistency: Math.round(scoringResult.features.otherRecurringRegularity.value * 100),
-                investmentRegularity: Math.round(scoringResult.features.investmentPaymentRegularity.value * 100)
-            }
-        });
+                paymentReliability: scoringResult.metrics.paymentReliability,
+                incomeStability: scoringResult.metrics.incomeStability,
+                spendingStability: scoringResult.metrics.spendingStability,
+                transactionConsistency: scoringResult.metrics.transactionConsistency,
+                investmentRegularity: scoringResult.metrics.investmentRegularity
+            },
+            loanSubScores: scoringResult.loanSubScores
+        }); 
     } catch (err) {
         console.error("Dashboard data error:", err);
         res.status(500).json({ error: err.message });
@@ -140,5 +171,5 @@ app.get('/api/dashboard', (req, res) => {
 
 const PORT = 3000;
 app.listen(PORT, () => {
-    console.log(`🚀 AltCred Backend running on http://localhost:3000`);
+    console.log(`AltCred Backend running on http://localhost:3000`);
 });

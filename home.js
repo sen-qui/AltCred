@@ -138,27 +138,36 @@ function renderAiInsights(data) {
   actionsEl.innerHTML = "";
 
   (data.actions || []).forEach((action) => {
-    const label = document.createElement("label");
-    label.className = "action-step-item";
+    // Create static card wrapper instead of a label/checkbox
+    const card = document.createElement("div");
+    card.className = "insight-card";
 
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
+    // Icon container with arrow SVG
+    const iconDiv = document.createElement("div");
+    iconDiv.className = "insight-icon";
+    iconDiv.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
 
-    const text = document.createElement("span");
-    text.className = "action-step-text";
-    text.textContent = action.text || action;
+    // Content container
+    const contentDiv = document.createElement("div");
+    contentDiv.className = "insight-content";
+    
+    const textSpan = document.createElement("span");
+    textSpan.className = "insight-title";
+    textSpan.textContent = action.text || action;
+    contentDiv.appendChild(textSpan);
 
-    label.appendChild(checkbox);
-    label.appendChild(text);
+    card.appendChild(iconDiv);
+    card.appendChild(contentDiv);
 
+    // Optional impact badge
     if (action.impact) {
       const badge = document.createElement("span");
-      badge.className = "badge badge-positive";
-      badge.style.marginLeft = "auto";
+      badge.className = "points-badge";
       badge.textContent = action.impact;
-      label.appendChild(badge);
+      card.appendChild(badge);
     }
-    actionsEl.appendChild(label);
+
+    actionsEl.appendChild(card);
   });
 
   if (window.lucide) lucide.createIcons();
