@@ -112,7 +112,10 @@
           <p class="page-subtitle">Let’s build a stronger financial future.</p>
         </header>
 
+       <!-- TWO-COLUMN HEALTH GRID -->
         <div class="card grid-2">
+          
+          <!-- Left Side: Big Numbers -->
           <div>
             <div class="card-title">Financial Health</div>
             <div class="health-hero">
@@ -120,21 +123,23 @@
                 <span class="health-score">--</span>
                 <span class="health-max">/ 900</span>
               </div>
-              <span class="badge badge-positive">Good</span>
+              <span class="badge badge-positive" id="health-band-badge">Loading...</span>
             </div>
-            <div class="trend-indicator">
-              <i data-lucide="arrow-up-right"></i>
-              +7 points this month
-            </div>
-            <p class="home-description">Your baseline credibility is growing steadily based on recent behavior.</p>
+            <!-- Trend indicator removed per your earlier request to drop the green things! -->
+            <p class="home-description">Your baseline credibility based on recent behavior.</p>
           </div>
-          <div>
-            <div class="card-title">5-Month Trend</div>
-            <div class="chart-container">
-              <canvas id="homeHealthChart"></canvas>
+          
+          <!-- Right Side: Speedometer Graphic -->
+          <div style="display: flex; flex-direction: column;">
+            <div class="card-title">CURRENT SCORE GAUGE</div>
+            <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding-top: 20px;">
+              <div style="width: 100%; max-width: 260px;">
+                <canvas id="scoreGaugeChart"></canvas>
+              </div>
             </div>
           </div>
-        </div>
+          
+        </div> 
 
         <div>
           <h2 class="section-label">Key Behavioral Drivers</h2>

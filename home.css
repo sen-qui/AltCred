@@ -4622,3 +4622,44 @@ body::before {
     white-space: nowrap;
     margin-left: auto;
 }
+/* --- Centered Speedometer Card --- */
+.score-card-centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px 24px; /* Reduced top and bottom padding */
+    text-align: center;
+    
+    /* ADDED: Restrict width and center the card itself */
+    max-width: 650px; 
+    margin: 0 auto; 
+}
+
+.speedometer-container {
+    position: relative;
+    width: 100%;
+    max-width: 380px; 
+    margin: 20px auto 0;
+}
+
+.speedometer-center {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    /* CHANGED: Adjusted from 25% down to 10px since the canvas is shorter now */
+    transform: translateY(10px); 
+}
+
+.speedometer-center .health-score {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-main);
+    letter-spacing: -2px;
+}

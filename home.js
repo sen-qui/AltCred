@@ -2,7 +2,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.lucide) {
     lucide.createIcons();
   }
-  initHomeHealthChart();
   loadDashboardData(); // Fetches live score & metrics from the engine
 });
 
@@ -19,7 +18,10 @@ async function loadDashboardData() {
     const maxEl = document.querySelector(".health-max");
     if (maxEl) maxEl.textContent = "/ 900";
 
-    const badgeEl = document.querySelector(".health-hero .badge");
+    // Draw the Speedometer Gauge Chart with the real score
+    initGaugeChart(data.score);
+
+    const badgeEl = document.getElementById("health-band-badge");
     if (badgeEl) {
       badgeEl.textContent = data.band;
       badgeEl.className = "badge " + (data.score >= 650 ? "badge-positive" : "badge-warning");
@@ -55,32 +57,47 @@ function updateMetricCard(labelTitle, value) {
   });
 }
 
-function initHomeHealthChart() {
-  const canvas = document.getElementById("homeHealthChart");
+function initGaugeChart(score) {
+  const canvas = document.getElementById("scoreGaugeChart");
   if (!canvas || typeof Chart === "undefined") return;
 
   const ctx = canvas.getContext("2d");
-  new Chart(ctx, {
-    type: "line",
+  
+  // Scale range: 300 to 900 (total span of 600)
+  const safeScore = Math.max(300, Math.min(900, score));
+  const filledAmount = safeScore - 300;
+  const emptyAmount = 900 - safeScore;
+
+  if (window.gaugeChart) {
+    window.gaugeChart.destroy();
+  }
+
+  window.gaugeChart = new Chart(ctx, {
+    type: "doughnut",
     data: {
-      labels: ["Month 1", "Month 2", "Month 3", "Month 4", "Current"],
       datasets: [{
-        data: [55, 60, 65, 70, 75], // Can be tied to historical array if available
-        borderColor: "#4f46e5",
-        backgroundColor: "rgba(79, 70, 229, 0.08)",
-        fill: true,
-        tension: 0.3,
-        borderWidth: 2,
-        pointRadius: 3
+        data: [filledAmount, emptyAmount],
+        backgroundColor: [
+          "#4f46e5", // Filled primary track
+          "#e2e8f0"  // Empty grey background track
+        ],
+        borderWidth: 0,
+        circumference: 180, // Half-circle
+        rotation: 270       // Positioned like a speedometer
       }]
     },
     options: {
+      aspectRatio: 2,
       responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { grid: { display: false }, ticks: { font: { family: "Inter", size: 11 } } },
-        y: { grid: { color: "#f1f5f9" }, ticks: { font: { family: "Inter", size: 11 } } }
+      maintainAspectRatio: true,
+      cutout: "80%",
+      plugins: {
+        tooltip: { enabled: false },
+        legend: { display: false }
+      },
+      animation: {
+        animateRotate: true,
+        animateScale: false
       }
     }
   });
@@ -138,16 +155,13 @@ function renderAiInsights(data) {
   actionsEl.innerHTML = "";
 
   (data.actions || []).forEach((action) => {
-    // Create static card wrapper instead of a label/checkbox
     const card = document.createElement("div");
     card.className = "insight-card";
 
-    // Icon container with arrow SVG
     const iconDiv = document.createElement("div");
     iconDiv.className = "insight-icon";
     iconDiv.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
 
-    // Content container
     const contentDiv = document.createElement("div");
     contentDiv.className = "insight-content";
     
@@ -158,14 +172,6 @@ function renderAiInsights(data) {
 
     card.appendChild(iconDiv);
     card.appendChild(contentDiv);
-
-    // Optional impact badge
-    if (action.impact) {
-      const badge = document.createElement("span");
-      badge.className = "points-badge";
-      badge.textContent = action.impact;
-      card.appendChild(badge);
-    }
 
     actionsEl.appendChild(card);
   });
