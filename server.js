@@ -5,7 +5,7 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 const upload = multer({ dest: 'uploads/' }); 
-const { parseGPayPDF } = require('./pdf_parser');
+const { parseStatementPDF } = require('./pdf_parser');
 const { computeCreditScore } = require('./credit-scoring-engine.js');
 
 const app = express();
@@ -21,7 +21,7 @@ app.post('/api/insights', (req, res) => {
     const profileData = req.body;
     console.log("Requesting AI advice from local Qwen 2.5...");
 
-    const command = `python3 ai_advisor.py '${JSON.stringify(profileData)}'`;
+    const command = `python ai_advisor.py '${JSON.stringify(profileData)}'`;
     
     exec(command, (error, stdout, stderr) => {
         if (error) {
@@ -49,7 +49,7 @@ app.post('/api/upload-statement', upload.single('statement'), async (req, res) =
         console.log(`Processing uploaded statement: ${pdfPath}`);
 
         // 1. Parse PDF using the native pdf_parser module
-        const rawTransactions = await parseGPayPDF(pdfPath);
+        const { source, transactions: rawTransactions } = await parseStatementPDF(pdfPath);
 
         // Clean up the temporary uploaded file
         if (fs.existsSync(pdfPath)) fs.unlinkSync(pdfPath);
@@ -65,7 +65,7 @@ app.post('/api/upload-statement', upload.single('statement'), async (req, res) =
         const scoringResult = computeCreditScore(rawTransactions);
 
         const responsePayload = {
-            accountMasked: "GPAY STATEMENT ****PDF",
+            accountMasked: source === "phonepe" ? "PHONEPE STATEMENT ****PDF" : "GPAY STATEMENT ****PDF",
             score: scoringResult.score,
             band: scoringResult.score >= 750 ? "Excellent" : scoringResult.score >= 650 ? "Good" : "Fair",
             loanSubScores: scoringResult.loanSubScores,
